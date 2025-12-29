@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ resume.name }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+<header>
+    <h1>{{ resume.name }}</h1>
+    <h2>{{ resume.title }}</h2>
+    <p>
+        {{ resume.contact.location }} |
+        {{ resume.contact.email }} |
+        {{ resume.contact.phone }}
+    </p>
+
+    <a href="/download" class="btn">Download PDF</a>
+</header>
+
+<!-- =======================
+     WHO I AM
+     ======================= -->
+<section class="accordion">
+    <input type="checkbox" id="who">
+    <label for="who">Who I Am</label>
+
+    <div class="content">
+        <p>{{ resume.profile.text }}</p>
+        <p class="explain">{{ resume.profile.explanation }}</p>
+    </div>
+</section>
+
+<!-- =======================
+     SKILLS
+     ======================= -->
+<section class="accordion">
+    <input type="checkbox" id="skills">
+    <label for="skills">Skills</label>
+
+    <div class="content">
+        {% for s in resume.skills %}
+        <strong>{{ s.name }}</strong>
+        <p class="explain">{{ s.explanation }}</p>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- =======================
+     AI LITERACY & PROMPTING
+     ======================= -->
+<section class="accordion">
+    <input type="checkbox" id="ai">
+    <label for="ai">AI Literacy & Prompting</label>
+
+    <div class="content">
+        <p>{{ resume.ai_literacy.overview }}</p>
+
+        <ul>
+            {% for p in resume.ai_literacy.key_points %}
+            <li>{{ p }}</li>
+            {% endfor %}
+        </ul>
+
+        <h4>Prompt Examples</h4>
+
+        {% for ex in resume.ai_literacy.prompt_examples %}
+        <p><code>{{ ex.prompt }}</code></p>
+        <p class="explain">{{ ex.why }}</p>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- =======================
+     PROJECTS
+     ======================= -->
+<section class="accordion">
+    <input type="checkbox" id="projects">
+    <label for="projects">Projects</label>
+
+    <div class="content">
+        {% for pr in resume.projects %}
+        <strong>{{ pr.name }}</strong>
+        <p>{{ pr.description }}</p>
+        <p class="explain">{{ pr.explanation }}</p>
+
+        <ul>
+            {% for w in pr.what_i_learned %}
+            <li>{{ w }}</li>
+            {% endfor %}
+        </ul>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- =======================
+     CERTIFICATIONS
+     ======================= -->
+<section class="accordion">
+    <input type="checkbox" id="certs">
+    <label for="certs">Certifications</label>
+
+    <div class="content">
+        {% for c in resume.certifications %}
+        <strong>{{ c.name }}</strong>
+        <p class="explain">{{ c.explanation }}</p>
+        {% endfor %}
+    </div>
+</section>
+
+<footer>
+    <p>Interactive resume built using Python & Flask</p>
+</footer>
+
+</div>
+
+</body>
+</html>

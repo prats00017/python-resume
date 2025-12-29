@@ -1,0 +1,179 @@
+/* =====================================
+   GLOBAL – DARK MODE PRESET
+   ===================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background: #0f172a;              /* Page background */
+    color: #e5e7eb;                   /* Default text */
+}
+
+/* =====================================
+   CONTAINER
+   ===================================== */
+
+.container {
+    max-width: 900px;
+    margin: 40px auto;
+    background: #020617;              /* Card background */
+    padding: 30px;
+    border-radius: 14px;
+}
+
+/* =====================================
+   HEADER
+   ===================================== */
+
+header h1 {
+    margin: 0;
+    color: #ffffff;
+}
+
+header h2 {
+    margin-top: 6px;
+    color: #60a5fa;                   /* Accent blue */
+}
+
+header p {
+    margin: 10px 0 16px;
+    color: #cbd5f5;
+}
+
+/* =====================================
+   BUTTONS / LINKS
+   ===================================== */
+
+.btn {
+    display: inline-block;
+    padding: 8px 14px;
+    background: #334155;
+    color: #e5e7eb;
+    text-decoration: none;
+    border-radius: 8px;
+    margin-right: 6px;
+    font-size: 14px;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.btn:hover {
+    background: #475569;
+    transform: translateY(-2px);
+}
+
+/* =====================================
+   ACCORDION (PURE CSS – CHECKBOX)
+   ===================================== */
+
+.accordion {
+    margin-top: 28px;
+}
+
+/* Hide checkbox */
+.accordion input {
+    display: none;
+}
+
+/* Accordion heading */
+.accordion label {
+    display: block;
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #93c5fd;
+    cursor: pointer;
+    padding-bottom: 6px;
+    border-bottom: 2px solid #334155;
+    user-select: none;
+    transition: color 0.3s ease;
+}
+
+.accordion label:hover {
+    color: #bfdbfe;
+}
+
+/* Content hidden by default */
+.content {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(-4px);
+    transition:
+        max-height 0.6s ease,
+        opacity 0.4s ease,
+        transform 0.4s ease;
+}
+
+/* Show content when checkbox is checked */
+.accordion input:checked ~ .content {
+    max-height: 4000px;               /* Large safe value */
+    opacity: 1;
+    transform: translateY(0);
+    margin-top: 12px;
+}
+
+/* =====================================
+   EXPLANATION BLOCKS
+   ===================================== */
+
+.explain {
+    font-size: 13px;
+    background: #020617;
+    padding: 10px;
+    border-left: 4px solid #60a5fa;
+    margin-top: 8px;
+    border-radius: 6px;
+    color: #c7d2fe;
+}
+
+/* =====================================
+   TEXT & LISTS
+   ===================================== */
+
+strong {
+    display: block;
+    margin-top: 10px;
+    color: #e5e7eb;
+}
+
+p {
+    margin: 6px 0;
+    line-height: 1.6;
+}
+
+ul {
+    margin-top: 8px;
+    padding-left: 20px;
+}
+
+li {
+    margin-bottom: 6px;
+}
+
+/* =====================================
+   CODE BLOCKS (AI PROMPTS)
+   ===================================== */
+
+code {
+    display: inline-block;
+    background: #020617;
+    color: #93c5fd;
+    padding: 4px 6px;
+    border-radius: 4px;
+    font-size: 13px;
+}
+
+/* =====================================
+   FOOTER
+   ===================================== */
+
+footer {
+    margin-top: 40px;
+    font-size: 13px;
+    color: #94a3b8;
+    text-align: center;
+}
